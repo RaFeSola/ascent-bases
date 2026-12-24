@@ -1,0 +1,19 @@
+ASCENT BASES - como instalar
+
+1. Extraia esta pasta (botao direito > Extrair tudo).
+2. Abra o arquivo instalar.bat (dois cliques).
+   Se o Windows mostrar "O Windows protegeu o computador", clique em
+   "Mais informacoes" > "Executar assim mesmo".
+3. Entre com o usuario e a senha que o administrador passou.
+   No primeiro login voce escolhe a sua propria senha.
+
+O programa passa a iniciar junto com o Windows.
+Para abrir depois: atalho "Ascent Bases" na area de trabalho.
+
+As bases ficam em Documentos\BASES. Abra as bases no Ascent a partir dessa pasta.
+
+Uso:
+- Baixar: traz a base da VPS para Documentos\BASES.
+- Devolver: com o Ascent FECHADO, envia a base de volta e apaga a copia local.
+- Enviar para VPS: para bases que ainda nao estao na VPS.
+- Historico: quem retirou, devolveu ou enviou cada base.

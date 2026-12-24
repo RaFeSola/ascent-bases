@@ -1,0 +1,33 @@
+services:
+  ascent-bases:
+    image: python:3.12-slim
+    container_name: ascent-bases
+    restart: unless-stopped
+    environment:
+      - SETUP_CODE=${SETUP_CODE}
+      - UPDATE_KEY=${UPDATE_KEY}
+      - KEEP=10
+      - TZ=America/Sao_Paulo
+      - PIP_ROOT_USER_ACTION=ignore
+    command: sh -c "pip install -q --no-cache-dir 'fastapi==0.115.*' 'uvicorn==0.32.*' && cd /app && exec uvicorn main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips='*'"
+    configs:
+      - source: main_py
+        target: /app/main.py
+    volumes:
+      - ./data:/data
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.ascent.rule=Host(`srv2288703.hstgr.cloud`) && PathPrefix(`/ascent`)
+      - traefik.http.routers.ascent.entrypoints=websecure
+      - traefik.http.routers.ascent.tls.certresolver=letsencrypt
+      - traefik.http.routers.ascent.middlewares=ascent-strip
+      - traefik.http.middlewares.ascent-strip.stripprefix.prefixes=/ascent
+      - traefik.http.services.ascent.loadbalancer.server.port=8000
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+configs:
+  main_py:
+    content: |
+      #CODIGO#

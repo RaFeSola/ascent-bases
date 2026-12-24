@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ascent Bases</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1d2330;--mut:#6b7280;--bd:#e3e6eb;--pri:#1f5fbf;--ok:#1d7a46;--warn:#b25e00;--err:#b42318;--soft:#eef3fb}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:#16213a;color:#fff;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:600}
+header .info{font-size:13px;opacity:.85}
+header a{color:#cfe0ff;cursor:pointer;text-decoration:underline}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-ok{background:#e3f4ea;color:var(--ok)}.p-warn{background:#fdf0e1;color:var(--warn)}.p-err{background:#fde8e6;color:var(--err)}.p-pri{background:var(--soft);color:var(--pri)}.p-mut{background:#eceef2;color:var(--mut)}
+nav{display:flex;gap:4px;padding:10px 20px 0}
+nav button{border:0;background:none;padding:8px 14px;font:inherit;font-weight:600;color:var(--mut);border-bottom:2px solid transparent;cursor:pointer}
+nav button.on{color:var(--pri);border-color:var(--pri)}
+main{padding:12px 20px 120px}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+input[type=search]{padding:7px 10px;border:1px solid var(--bd);border-radius:6px;font:inherit;width:260px}
+select{padding:6px 8px;border:1px solid var(--bd);border-radius:6px;font:inherit}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--bd);background:#fafbfc}
+td{padding:9px 12px;border-bottom:1px solid var(--bd);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.nome{font-weight:600}
+.sub{color:var(--mut);font-size:12px}
+.btn{border:1px solid var(--bd);background:#fff;border-radius:6px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#f3f4f6}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.pri:hover{filter:brightness(1.08)}
+.btn.red{background:var(--err);border-color:var(--err);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.vazio{padding:30px;text-align:center;color:var(--mut)}
+.erro{background:#fde8e6;color:var(--err);border:1px solid #f5c2bd;padding:10px 14px;border-radius:8px;margin-bottom:10px}
+#tarefas{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--bd);box-shadow:0 -2px 10px #0001;padding:8px 20px;max-height:40vh;overflow:auto}
+#tarefas:empty{display:none}
+.tar{display:flex;align-items:center;gap:12px;padding:5px 0;font-size:13px}
+.tar .t1{width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{flex:1;height:8px;background:#eceef2;border-radius:9px;overflow:hidden;min-width:120px}
+.prog i{display:block;height:100%;background:var(--pri)}
+.tar .et{width:300px;color:var(--mut)}
+.tar.e .et{color:var(--err);width:auto;flex:2}
+.tar.ok .et{color:var(--ok)}
+#modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:20px}
+#modal.on{display:flex}
+.mbox{background:#fff;border-radius:10px;max-width:560px;width:100%;padding:22px 24px;box-shadow:0 10px 40px #0004}
+.mbox h2{margin:0 0 12px;font-size:17px}
+.mbox .cmp{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;background:#fafbfc;border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin:12px 0}
+.mbox .cmp b{font-weight:600;color:var(--mut)}
+.alerta{border-radius:8px;padding:10px 12px;margin:10px 0}
+.alerta.red{background:#fde8e6;color:var(--err)}.alerta.amb{background:#fdf0e1;color:var(--warn)}.alerta.az{background:var(--soft);color:var(--pri)}
+.acoes{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+#auth{position:fixed;inset:0;background:var(--bg);display:none;align-items:center;justify-content:center;z-index:5}
+#auth.on{display:flex}
+.abox{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:28px 30px;width:380px;box-shadow:0 6px 24px #0001}
+.abox h2{margin:0 0 4px;font-size:19px}.abox p{margin:0 0 16px;color:var(--mut)}
+.campo{display:block;margin-bottom:12px}.campo span{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.campo input{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:6px;font:inherit}
+.abox .btn{width:100%;padding:9px}
+.msg{color:var(--err);min-height:20px;font-size:13px;margin-bottom:6px}
+header .dir{margin-left:auto;display:flex;gap:12px;align-items:center}
+header .dir a{font-size:13px}
+.frm{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;padding:14px;border-bottom:1px solid var(--bd);background:#fafbfc}
+.frm label{font-size:12px;color:var(--mut);font-weight:600}.frm input{display:block;margin-top:3px;padding:7px 9px;border:1px solid var(--bd);border-radius:6px;font:inherit;width:170px}
+label.chk{display:flex;gap:8px;align-items:flex-start;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ascent Bases</h1>
+  <span class="info">Técnico: <b id="tec">…</b></span>
+  <span class="info"><a id="ver" title="Procurar atualização" onclick="req('/l/verificar').then(a=>{E.atualizacao=a;desenharAtu();if(!a.nova)alert('Você já está na versão mais nova ('+a.versao+').')})"></a></span>
+  <span class="info">Pasta: <a id="pasta" onclick="post('/l/abrirpasta')">…</a></span>
+  <span class="dir"><span id="asc" class="pill p-mut">…</span><a onclick="telaSenha(false)">Trocar senha</a><a onclick="sair()">Sair</a></span>
+</header>
+<div id="atu" style="display:none;background:#fff7e0;border-bottom:1px solid #f0dca0;padding:8px 20px;font-size:13px"></div>
+<nav><button id="tb1" class="on" onclick="aba(1)">Bases</button><button id="tb2" onclick="aba(2)">Histórico</button><button id="tb3" onclick="aba(3)" style="display:none">Técnicos</button></nav>
+<main>
+  <div id="erro"></div>
+  <section id="a1">
+    <div class="bar">
+      <input type="search" id="busca" placeholder="Procurar base…" oninput="desenhar()">
+      <select id="filtro" onchange="desenhar()">
+        <option value="">Todas</option><option value="comigo">Comigo</option><option value="livre">Disponíveis</option>
+        <option value="outro">Com outro técnico</option><option value="local">Só neste PC / soltas</option>
+      </select>
+      <span class="sub" id="resumo"></span>
+      <button class="btn pri" id="bTodas" style="margin-left:auto;display:none" onclick="confTodas()"></button>
+    </div>
+    <div class="card"><table><thead><tr><th>Base</th><th>Situação</th><th>Na VPS</th><th>Neste PC</th><th></th></tr></thead><tbody id="lista"></tbody></table></div>
+  </section>
+  <section id="a2" style="display:none">
+    <div class="bar"><input type="search" id="buscaLog" placeholder="Filtrar histórico…" oninput="desenharLog()"><button class="btn" onclick="carregarLog()">Atualizar</button></div>
+    <div class="card"><table><thead><tr><th>Data</th><th>Técnico</th><th>Ação</th><th>Base</th><th>Detalhes</th></tr></thead><tbody id="log"></tbody></table></div>
+  </section>
+  <section id="a3" style="display:none">
+    <div class="card">
+      <div class="frm">
+        <label>Usuário (login)<input id="nuLogin" placeholder="ex: joao"></label>
+        <label>Nome que aparece<input id="nuNome" placeholder="ex: João Silva"></label>
+        <label>Senha provisória<input id="nuSenha" type="password"></label>
+        <button class="btn pri" onclick="criarUsuario()">Criar técnico</button>
+        <span class="sub" style="flex-basis:100%">No primeiro login o técnico é obrigado a trocar a senha provisória.</span>
+      </div>
+      <table><thead><tr><th>Usuário</th><th>Nome</th><th>Situação</th><th></th></tr></thead><tbody id="usuarios"></tbody></table>
+    </div>
+  </section>
+</main>
+<div id="tarefas"></div>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="auth"><div class="abox" id="abox"></div></div>
+<script>
+let E=null, LOG=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mb=n=>n==null?'':(n/1048576).toFixed(n<10485760?1:0)+' MB';
+const dt=s=>{if(!s)return'';const[d,h]=s.split(' ');const[y,m,dd]=d.split('-');return dd+'/'+m+'/'+y+' '+(h||'').slice(0,5)};
+async function req(u,o={}){o.headers={'X-App':'1'};const r=await fetch(u,o);if(!r.ok)throw new Error((await r.text()).trim());return r.json()}
+const postJ=(u,d)=>req(u,{method:'POST',body:JSON.stringify(d)});
+const post=u=>req(u,{method:'POST'});
+function aba(n){[1,2,3].forEach(i=>{$('a'+i).style.display=n==i?'':'none';$('tb'+i).className=n==i?'on':''});if(n==2)carregarLog();if(n==3)carregarUsuarios()}
+
+const SIT={
+ apagada:()=>['p-err','Apagada da VPS'],
+ outro_login:l=>['p-err','Retirada por '+l.por_login+' neste PC'],
+ comigo:l=>l.mudou?['p-warn','Com você · alterada']:['p-pri','Com você'],
+ outro:l=>['p-mut','Com '+l.vps.com.map(c=>c.tecnico).join(', ')],
+ livre:()=>['p-ok','Disponível'],
+ local_solta:()=>['p-warn','No PC sem retirada'],
+ so_local:()=>['p-warn','Só neste PC'],
+ sumiu:()=>['p-err','Arquivo local sumiu']};
+
+let telaAuth='';
+async function atualizar(){
+ try{E=await req('/l/estado')}catch(e){$('erro').innerHTML='<div class="erro">O programa parou de responder. Feche esta janela e abra o Ascent Bases de novo.</div>';return}
+ if(!E.logado){if(telaAuth!='login'&&telaAuth!='setup')E.precisa_setup?telaSetup():telaLogin();return}
+ if(E.usuario&&E.usuario.trocar){if(telaAuth!='senha')telaSenha(true);return}
+ if(telaAuth&&telaAuth!='senha2'){$('auth').className='';telaAuth=''}
+ E.bases=E.bases||[];E.tecnico=E.usuario?E.usuario.nome:'';E.login=E.usuario?E.usuario.login:'';
+ $('tb3').style.display=E.usuario&&E.usuario.admin?'':'none';
+ $('tec').textContent=E.tecnico||'(sem conexão)';desenharAtu();$('pasta').textContent=E.pasta;
+ $('asc').className='pill '+(E.ascent?'p-warn':'p-ok');$('asc').textContent=E.ascent?'Ascent aberto':'Ascent fechado';
+ $('erro').innerHTML=E.erro?'<div class="erro">Sem conexão com a VPS: '+esc(E.erro)+'</div>':'';
+ desenhar();desenharTarefas();
+}
+function acao(l){
+ const ocup=E.tarefas.some(t=>!t.fim&&t.base.toLowerCase()==l.nome.toLowerCase());
+ const d=ocup?' disabled':'', n=esc(JSON.stringify(l.nome));
+ switch(l.situacao){
+  case'comigo':return`<button class="btn pri"${d} onclick='confDevolver(${n})'>Devolver</button>`;
+  case'livre':case'outro':return`<button class="btn"${d} onclick='confBaixar(${n})'>Baixar</button>`;
+  case'so_local':return`<button class="btn"${d} onclick='confEnviar(${n})'>Enviar para VPS</button>`;
+  case'local_solta':return`<button class="btn"${d} onclick='confBaixar(${n})'>Baixar</button> <button class="btn"${d} onclick='confEnviar(${n})'>Enviar</button>`;
+  case'sumiu':return`<button class="btn"${d} onclick='confLiberar(${n})'>Liberar</button>`;
+  case'apagada':return`<button class="btn"${d} onclick='confEnviar(${n})'>Enviar como nova</button>`;
+ }return''}
+function acaoAdm(l){return E.usuario&&E.usuario.admin&&l.vps?` <button class="btn" style="color:var(--err)" title="Apagar da VPS" onclick='confApagar(${esc(JSON.stringify(l.nome))})'>Apagar</button>`:''}
+function desenhar(){
+ if(!E)return;
+ const novas=E.bases.filter(l=>l.situacao=='so_local'&&!E.tarefas.some(t=>!t.fim&&t.base.toLowerCase()==l.nome.toLowerCase()));
+ $('bTodas').style.display=novas.length?'':'none';$('bTodas').textContent='Enviar todas para a VPS ('+novas.length+')';
+ const q=$('busca').value.toLowerCase(), f=$('filtro').value;
+ let ls=E.bases.filter(l=>l.nome.toLowerCase().includes(q));
+ if(f)ls=ls.filter(l=>f=='local'?['so_local','local_solta'].includes(l.situacao):l.situacao==f);
+ const c=E.bases.filter(l=>l.situacao=='comigo').length;
+ $('resumo').textContent=E.bases.length+' bases · '+c+' com você';
+ $('lista').innerHTML=ls.length?ls.map(l=>{
+  const[cl,tx]=SIT[l.situacao](l);
+  let vps=l.vps?`v${l.vps.versao||0} · ${dt(l.vps.atualizado)}<div class="sub">${l.vps.por?'por '+esc(l.vps.por)+' · ':''}${mb(l.vps.tamanho)}</div>`:'<span class="sub">não está na VPS</span>';
+  const outros=l.vps&&l.vps.com?l.vps.com.filter(c=>c.login!=E.login):[];
+  outros.forEach(c=>vps+=`<div class="sub">com ${esc(c.tecnico)} desde ${dt(c.desde)}</div>`);
+  const loc=l.local?`alterada ${dt(l.local.alterado)}<div class="sub">${mb(l.local.tamanho)}${l.retirada?' · retirada '+dt(l.retirada):''}</div>`:'<span class="sub">—</span>';
+  return`<tr><td class="nome">${esc(l.nome)}</td><td><span class="pill ${cl}">${esc(tx)}</span></td><td>${vps}</td><td>${loc}</td><td style="text-align:right">${acao(l)}${acaoAdm(l)}</td></tr>`}).join(''):'<tr><td colspan=5 class="vazio">Nenhuma base.</td></tr>';
+}
+function desenharTarefas(){
+ $('tarefas').innerHTML=E.tarefas.length?E.tarefas.slice().reverse().map(t=>{
+  const pc=t.total?Math.min(100,t.feito/t.total*100):0;
+  const nome={baixar:'Baixando',devolver:'Devolvendo',enviar:'Enviando'}[t.tipo]+' '+t.base;
+  const cls=t.erro?'e':t.fim?'ok':'';
+  const et=t.erro?'Erro: '+t.erro:t.fim?'Concluído'+(t.aviso?' — '+t.aviso:''):t.etapa+(t.total?' · '+mb(t.feito)+' de '+mb(t.total):'');
+  return`<div class="tar ${cls}"><span class="t1"><b>${esc(nome)}</b></span>${t.fim?'':`<div class="prog"><i style="width:${pc}%"></i></div>`}<span class="et">${esc(et)}</span></div>`}).join('')+
+  (E.tarefas.some(t=>t.fim)?'<div style="text-align:right"><button class="btn" onclick="post(\'/l/limpar\').then(atualizar)">Limpar concluídas</button></div>':''):'';
+}
+const B=n=>E.bases.find(l=>l.nome==n);
+function modal(h){$('mbox').innerHTML=h;$('modal').className='on'}
+function fechar(){$('modal').className=''}
+async function exec(u){fechar();try{await post(u)}catch(e){alert(e.message)}atualizar()}
+
+function confBaixar(n){
+ const l=B(n),v=l.vps;let h=`<h2>Baixar ${esc(n)}</h2>`;
+ h+=`<div class="cmp"><b>Versão na VPS</b><span>v${v.versao||0} de ${dt(v.atualizado)}${v.por?' por '+esc(v.por):''}</span><b>Tamanho</b><span>${mb(v.tamanho)}</span><b>Vai para</b><span>${esc(E.pasta)}</span></div>`;
+ (v.com||[]).filter(c=>c.login!=E.login).forEach(c=>h+=`<div class="alerta amb">Esta base está com <b>${esc(c.tecnico)}</b> desde ${dt(c.desde)}. Combine com ele antes: se os dois alterarem, a devolução do segundo vai dar conflito.</div>`);
+ if(l.local)h+=`<div class="alerta amb">Já existe uma cópia desta base neste PC (alterada em ${dt(l.local.alterado)}). Se ela for igual à da VPS, o programa só registra a retirada, sem baixar. Se for diferente, ela <b>não é apagada</b>: fica guardada na pasta com o final <i>.antes-data</i>.</div>`;
+ h+=`<div class="acoes"><button class="btn" onclick="fechar()">Cancelar</button><button class="btn pri" onclick='exec("/l/baixar?nome="+encodeURIComponent(${esc(JSON.stringify(n))}))'>Baixar</button></div>`;
+ modal(h)}
+function confDevolver(n){
+ const l=B(n),v=l.vps||{};let h=`<h2>Devolver ${esc(n)}</h2>`;
+ h+=`<div class="cmp"><b>Sua cópia</b><span>alterada ${dt(l.local.alterado)} · ${mb(l.local.tamanho)}</span><b>Você retirou</b><span>${dt(l.retirada)} (versão ${l.versao_pc})</span><b>Na VPS agora</b><span>v${v.versao||0} de ${dt(v.atualizado)}${v.por?' por '+esc(v.por):''}</span></div>`;
+ const conf=(v.versao||0)!=l.versao_pc;let ok=true;
+ if(E.ascent){h+=`<div class="alerta red"><b>Feche o Ascent antes de devolver.</b> Enquanto ele está aberto o arquivo pode estar sendo gravado.</div>`;ok=false}
+ if(conf)h+=`<div class="alerta red"><b>Atenção: a base mudou na VPS depois que você retirou</b> (você pegou a versão ${l.versao_pc}, agora está na ${v.versao}). Se continuar, sua cópia <b>não substitui</b> a da VPS: é guardada separada como conflito, e a cópia continua no seu PC.</div>`;
+ else if(!l.mudou)h+=`<div class="alerta az">Não houve alteração desde que você retirou. A base só será liberada na VPS e a cópia deste PC será apagada.</div>`;
+ else h+=`<div class="alerta az">A versão da VPS vai para o histórico e a sua vira a versão ${l.versao_pc+1}. Depois de confirmada a chegada, a cópia deste PC é apagada.</div>`;
+ h+=`<div class="acoes"><button class="btn" onclick="fechar()">Cancelar</button><button class="btn ${conf?'red':'pri'}"${ok?'':' disabled'} onclick='exec("/l/devolver?nome="+encodeURIComponent(${esc(JSON.stringify(n))}))'>${conf?'Devolver como conflito':'Confirmar devolução'}</button></div>`;
+ modal(h)}
+function confEnviar(n){
+ const l=B(n),v=l.vps;let h=`<h2>Enviar ${esc(n)} para a VPS</h2>`;
+ h+=`<div class="cmp"><b>Cópia deste PC</b><span>alterada ${dt(l.local.alterado)} · ${mb(l.local.tamanho)}</span>${v?`<b>Na VPS agora</b><span>v${v.versao||0} de ${dt(v.atualizado)}${v.por?' por '+esc(v.por):''}</span>`:''}</div>`;
+ let ok=!E.ascent;
+ if(E.ascent)h+=`<div class="alerta red"><b>Feche o Ascent antes de enviar.</b></div>`;
+ if(v){h+=`<div class="alerta red">Esta base <b>já existe na VPS</b>. Enviar vai colocar a cópia deste PC como versão nova; a atual vai para o histórico. Use só se tiver certeza de que esta cópia é a mais completa.</div><label class="chk"><input type="checkbox" id="cert" onchange="$('bEnv').disabled=!this.checked||E.ascent"> Conferi as datas e quero substituir a versão da VPS por esta.</label>`;ok=false}
+ else h+=`<div class="alerta az">A base é nova na VPS. A cópia continua neste PC; para trabalhar nela com controle, depois baixe pelo programa.</div>`;
+ h+=`<div class="acoes"><button class="btn" onclick="fechar()">Cancelar</button><button id="bEnv" class="btn ${v?'red':'pri'}"${ok?'':' disabled'} onclick='exec("/l/enviar?versao=${v?v.versao||0:0}&nome="+encodeURIComponent(${esc(JSON.stringify(n))}))'>Enviar</button></div>`;
+ modal(h)}
+function confApagar(n){
+ const l=B(n),v=l.vps,com=(v.com||[]).map(c=>c.tecnico);
+ let h=`<h2>Apagar ${esc(n)} da VPS</h2><div class="cmp"><b>Versão na VPS</b><span>v${v.versao||0} de ${dt(v.atualizado)}${v.por?' por '+esc(v.por):''}</span><b>Tamanho</b><span>${mb(v.tamanho)}</span></div>`;
+ if(com.length)h+=`<div class="alerta amb">Esta base está retirada por <b>${esc(com.join(', '))}</b>. Avise antes de apagar.</div>`;
+ h+=`<div class="alerta red">A base some da lista para todos os técnicos. O arquivo vai para a lixeira da VPS (dá para recuperar) e a ação fica registrada no histórico com o seu nome. Cópias nos PCs não são apagadas.</div>
+ <label class="campo"><span>Para confirmar, digite o nome da base: <b>${esc(n)}</b></span><input id="cfNome" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:6px" oninput="$('bAp').disabled=this.value.trim()!==${esc(JSON.stringify(n))}"></label>
+ <div class="acoes"><button class="btn" onclick="fechar()">Cancelar</button><button id="bAp" class="btn red" disabled onclick='exec("/l/apagar?nome="+encodeURIComponent(${esc(JSON.stringify(n))}))'>Apagar da VPS</button></div>`;
+ modal(h);$('cfNome').focus()}
+function confTodas(){
+ const ls=E.bases.filter(l=>l.situacao=='so_local');const tot=ls.reduce((a,l)=>a+l.local.tamanho,0);
+ let h=`<h2>Enviar ${ls.length} bases para a VPS</h2><p class="sub">Só as bases que ainda <b>não existem</b> na VPS. São enviadas uma por vez; acompanhe na barra de baixo.</p>
+ <div class="cmp" style="grid-template-columns:1fr auto;max-height:240px;overflow:auto">${ls.map(l=>`<span>${esc(l.nome)}</span><span class="sub">${mb(l.local.tamanho)}</span>`).join('')}<b>Total</b><b>${mb(tot)}</b></div>`;
+ if(E.ascent)h+=`<div class="alerta red"><b>Feche o Ascent antes de enviar.</b></div>`;
+ h+=`<div class="alerta az">As cópias continuam neste PC. Bases que já existem na VPS não entram nesta lista: essas precisam ser enviadas uma a uma, conferindo as datas.</div>`;
+ h+=`<div class="acoes"><button class="btn" onclick="fechar()">Cancelar</button><button class="btn pri"${E.ascent?' disabled':''} onclick="exec('/l/enviar_todas')">Enviar todas</button></div>`;
+ modal(h)}
+function confLiberar(n){
+ modal(`<h2>Liberar ${esc(n)}</h2><div class="alerta amb">O arquivo desta base não está mais na pasta deste PC. Liberar avisa a VPS que você não está mais com ela. Nada é enviado.</div><div class="acoes"><button class="btn" onclick="fechar()">Cancelar</button><button class="btn pri" onclick='exec("/l/liberar?nome="+encodeURIComponent(${esc(JSON.stringify(n))}))'>Liberar</button></div>`)}
+
+const ACAO={base_apagada:'Apagou base',usuario_criado:'Criou técnico',usuario_alterado:'Alterou técnico',retirada:'Retirou',devolucao:'Devolveu',base_nova:'Enviou base nova',consulta:'Consultou',liberou_sem_alteracao:'Liberou sem alteração',conflito:'Conflito',erro_integridade:'Envio corrompido'};
+async function carregarLog(){try{LOG=await req('/l/log')}catch(e){LOG=[];$('log').innerHTML='<tr><td colspan=5 class="vazio">Sem conexão com a VPS.</td></tr>';return}desenharLog()}
+function desenharLog(){
+ const q=$('buscaLog').value.toLowerCase();
+ const ls=LOG.filter(x=>JSON.stringify(x).toLowerCase().includes(q));
+ $('log').innerHTML=ls.length?ls.map(x=>{
+  const det=[x.usuario?'técnico '+x.usuario:'',x.nome&&x.usuario?'nome '+x.nome:'',x.ativo===false?'desativado':x.ativo===true?'ativado':'',x.senha_redefinida?'senha redefinida':'',x.versao?'versão '+x.versao:'',x.tamanho?mb(x.tamanho):'',x.salva_como?'guardada como '+x.salva_como:'',x.guardada_como?'na lixeira como '+x.guardada_como:'',x.estava_com&&x.estava_com.length?'estava com '+x.estava_com.join(', '):'',x.sua_versao!=null?'tinha v'+x.sua_versao+', VPS v'+x.versao_vps:''].filter(Boolean).join(' · ');
+  const cl=x.acao=='conflito'||x.acao=='erro_integridade'||x.acao=='base_apagada'?'p-err':x.acao=='retirada'?'p-pri':x.acao=='devolucao'||x.acao=='base_nova'?'p-ok':'p-mut';
+  return`<tr><td>${dt(x.data)}</td><td>${esc(x.tecnico)}</td><td><span class="pill ${cl}">${esc(ACAO[x.acao]||x.acao)}</span></td><td>${esc(x.base)}</td><td class="sub">${esc(det)}</td></tr>`}).join(''):'<tr><td colspan=5 class="vazio">Nada no histórico.</td></tr>';
+}
+// ---- atualização do programa ----
+let atualizando=false;
+function desenharAtu(){const a=E.atualizacao||{};$('ver').textContent='versão '+(a.versao||'?');
+ if(atualizando)return;
+ if(a.nova){$('atu').style.display='';$('atu').innerHTML=`<b>Nova versão ${esc(a.nova.versao)} disponível</b> (você está na ${esc(a.versao)}). ${a.erro?'<span style="color:var(--err)">Erro: '+esc(a.erro)+'</span> ':''}<button class="btn pri" style="margin-left:10px;padding:3px 10px" onclick="atualizarProg()">Atualizar agora</button>`}
+ else $('atu').style.display='none'}
+async function atualizarProg(){
+ if(E.tarefas.some(t=>!t.fim)){alert('Espere terminar os envios e downloads em andamento.');return}
+ atualizando=true;$('atu').innerHTML='<b>Baixando e instalando a atualização…</b> A janela recarrega sozinha.';
+ try{await post('/l/atualizar')}catch(e){atualizando=false;alert(e.message);return}
+ setTimeout(()=>location.reload(),5000)}
+// ---- login / ativação / senha ----
+function abrirAuth(tipo,h){telaAuth=tipo;$('abox').innerHTML=h;$('auth').className='on';const i=$('abox').querySelector('input');if(i)i.focus()}
+const enter=f=>`onkeydown="if(event.key=='Enter')${f}()"`;
+function telaLogin(){abrirAuth('login',`<h2>Ascent Bases</h2><p>Entre com seu usuário e senha.</p>
+ <label class="campo"><span>Usuário</span><input id="lu" autocomplete="username"></label>
+ <label class="campo"><span>Senha</span><input id="ls" type="password" autocomplete="current-password" ${enter('entrar')}></label>
+ <div class="msg" id="am"></div><button class="btn pri" onclick="entrar()">Entrar</button>
+ <p class="sub" style="margin:14px 0 0">Esqueceu a senha? Peça ao administrador para redefinir.</p>`)}
+async function entrar(){$('am').textContent='';try{await postJ('/l/login',{usuario:$('lu').value,senha:$('ls').value});telaAuth='';$('auth').className='';atualizar()}catch(e){$('am').textContent=e.message}}
+function telaSetup(){abrirAuth('setup',`<h2>Ativar o administrador</h2><p>Primeiro acesso: crie a conta de administrador com o código de ativação.</p>
+ <label class="campo"><span>Código de ativação</span><input id="sc"></label>
+ <label class="campo"><span>Usuário (login)</span><input id="su" placeholder="ex: raul"></label>
+ <label class="campo"><span>Nome que aparece</span><input id="sn" placeholder="ex: Raul Sola"></label>
+ <label class="campo"><span>Senha (mínimo 6)</span><input id="ss" type="password"></label>
+ <label class="campo"><span>Repita a senha</span><input id="ss2" type="password" ${enter('ativar')}></label>
+ <div class="msg" id="am"></div><button class="btn pri" onclick="ativar()">Criar administrador</button>`)}
+async function ativar(){$('am').textContent='';if($('ss').value!=$('ss2').value){$('am').textContent='As senhas não são iguais.';return}
+ try{await postJ('/l/setup',{codigo:$('sc').value.trim(),usuario:$('su').value,nome:$('sn').value,senha:$('ss').value});telaAuth='';$('auth').className='';atualizar()}catch(e){$('am').textContent=e.message}}
+function telaSenha(obrig){abrirAuth(obrig?'senha':'senha2',`<h2>${obrig?'Crie sua senha':'Trocar senha'}</h2><p>${obrig?'Sua senha atual é provisória. Escolha uma senha sua para continuar.':'Informe a senha atual e a nova.'}</p>
+ <label class="campo"><span>Senha atual${obrig?' (provisória)':''}</span><input id="pa" type="password"></label>
+ <label class="campo"><span>Nova senha (mínimo 6)</span><input id="pn" type="password"></label>
+ <label class="campo"><span>Repita a nova senha</span><input id="pn2" type="password" ${enter('trocarSenha')}></label>
+ <div class="msg" id="am"></div><button class="btn pri" onclick="trocarSenha()">Salvar senha</button>
+ ${obrig?'<p class="sub" style="margin:14px 0 0"><a onclick="sair()" style="cursor:pointer;text-decoration:underline">Sair</a></p>':'<button class="btn" style="margin-top:8px" onclick="telaAuth=\'\';$(\'auth\').className=\'\'">Cancelar</button>'}`)}
+async function trocarSenha(){$('am').textContent='';if($('pn').value!=$('pn2').value){$('am').textContent='As senhas não são iguais.';return}
+ try{await postJ('/l/senha',{atual:$('pa').value,nova:$('pn').value});telaAuth='';$('auth').className='';atualizar()}catch(e){$('am').textContent=e.message}}
+async function sair(){await post('/l/sair');telaAuth='';aba(1);atualizar()}
+// ---- técnicos (admin) ----
+let US=[];
+async function carregarUsuarios(){try{US=await req('/l/usuarios')}catch(e){$('usuarios').innerHTML='<tr><td colspan=4 class="vazio">'+esc(e.message)+'</td></tr>';return}
+ $('usuarios').innerHTML=US.map(u=>{const n=esc(JSON.stringify(u.login));const eu=u.login==E.login;
+  const sit=!u.ativo?'<span class="pill p-err">Desativado</span>':u.trocar?'<span class="pill p-warn">Aguardando trocar senha</span>':'<span class="pill p-ok">Ativo</span>';
+  return`<tr><td class="nome">${esc(u.login)}${u.admin?' <span class="pill p-pri">admin</span>':''}</td><td>${esc(u.nome)}</td><td>${sit}</td><td style="text-align:right">
+  <button class="btn" onclick='renomear(${n})'>Renomear</button> <button class="btn" onclick='redefinir(${n})'>Redefinir senha</button>
+  ${eu?'':`<button class="btn ${u.ativo?'':'pri'}" onclick='ativo(${n},${!u.ativo})'>${u.ativo?'Desativar':'Reativar'}</button>`}</td></tr>`}).join('')}
+async function salvarU(d){try{await postJ('/l/usuarios',d);carregarUsuarios();return true}catch(e){alert(e.message);return false}}
+async function criarUsuario(){if(await salvarU({usuario:$('nuLogin').value,nome:$('nuNome').value,senha:$('nuSenha').value})){$('nuLogin').value=$('nuNome').value=$('nuSenha').value=''}}
+function renomear(l){const u=US.find(x=>x.login==l);const n=prompt('Novo nome para '+l+':',u.nome);if(n&&n.trim())salvarU({usuario:l,nome:n.trim()})}
+function redefinir(l){modal(`<h2>Redefinir senha de ${esc(l)}</h2><p class="sub">O técnico vai ter que trocar esta senha no próximo login.</p><label class="campo"><span>Senha provisória (mínimo 6)</span><input id="rs" type="password" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:6px"></label><div class="acoes"><button class="btn" onclick="fechar()">Cancelar</button><button class="btn pri" onclick='salvarU({usuario:${esc(JSON.stringify(l))},senha:$("rs").value}).then(ok=>ok&&fechar())'>Salvar</button></div>`)}
+function ativo(l,v){if(v||confirm('Desativar '+l+'? Ele perde o acesso na hora, em todos os PCs.'))salvarU({usuario:l,ativo:v})}
+atualizar();setInterval(atualizar,2500);
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+*.exe
+dist/
+*.zip
+env.txt
+tokens.json
+deploy_params.json
+docker-compose.yml
+__pycache__/
