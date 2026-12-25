@@ -16,10 +16,7 @@ Controle das bases do Ascent (arquivos `.FDB`, Firebird) entre os PCs dos técni
 
 ## Lançar uma versão nova do programa
 
-```
-git tag v1.2.3
-git push origin v1.2.3
-```
+Mude o número em `programa/VERSAO` (ex.: `1.2.3`), anote a mudança em `VERSOES.md` e envie para a `main`.
 
 O GitHub Actions (`.github/workflows/versao.yml`) roda os testes, compila o `AscentBases.exe`, cria a Release com o instalador e publica o programa na VPS. Os PCs mostram **"Nova versão disponível — Atualizar agora"**, baixam pela VPS, conferem a assinatura e reiniciam sozinhos.
 
